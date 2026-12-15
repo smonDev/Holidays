@@ -1,0 +1,48 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2870
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;\f1\fswiss\fcharset0 Helvetica-Light;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww25060\viewh11300\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 \
+Per prima cosa creo il progetto tramite Spring intializr. \
+Imposto Maven, la versione di SpringBoot, le 4 dipendenze che mi occorrono (SpringWeb, SBoot DevTools, Spring DataJPA, e H2 perch\'e9 il database che utilizzer\'f2 sar\'e0 H2),\
+Do un nome al progetto e lo salvo, lo estraggo in una cartella che poi avvier\'f2 tramite l\'92IDE che ho scelto per eseguire questa traccia d\'92esame. \
+\
+Appena aperto il progetto, la prima cosa che faccio \'e8 configurare l\'92application.properties, che si trova nella sezione >resources.\
+1. Devo impostare l\'92URL. \
+2. Username\
+3. Password\
+4. Path per accedere tramite browser. \
+Una volta fatto questo e la console \'e8 avviata, procedo con la configurazione di JPA e Hibernate, che si occupano della gestione delle tabelle nel DB.\
+Ci\'f2 significa che con H2, quando io creo la Entity in Java, automaticamente Hibernate genera la tabella nel database e aggiorna la struttura senza cancellare i dati esistenti. \
+Per fare questo devo inserire due comandi nell\'92application.properties che sono il Data Definition Language (DDL) e poi permettergli di mostrare le query SQL nel terminale dell\'92IDE in cui \'e8 attivo Spring Boot\
+\
+FATTO QUESTO, AVVIO L\'92APPLICAZIONE E VEDO SE CI SONO PROBLEMI. SE NON SI PRESENTANO, POSO PROSEGUIRE E ACCEDERE CON LA CONSOLE H2 SUL BROWSER,\
+POI PROSEGUO CON LA CONFIGURAZIONE INIZIALE DELLE ENTITY.\
+\
+Creo come prima entit\'e0 Struttura. Inserisco gli attributi richiesti dalla traccia, Costruttori (vuoto e con parametri) metodi Get&Set.\
+Sui vari attributi, dove necessario, utilizzo le validations, e inserisco le rispettive annotazioni che ritengo opportune seguendo la traccia. \
+Una volta identificata la relazione N:1 come richiesto, la inserisco sull\'92entity che ritengo opportuna, in questo Appartamento (Perch\'e9 pi\'f9 appartamenti possono essere in una Struttura, quindi @ManyToOne.\
+\
+Una volta fatto tutto questo controllo sul database di h2 se le tabelle e le colonne sono presenti e se c\'92\'e8 il collegamento con la foreign key in Indexes. \
+Se tutto \'e8 corretto, procedo con la creazione delle Repository di entrambe le entity(Interfacce) e le compilo per il momento senza metodi.\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\sl480\slmult1\pardirnatural\partightenfactor0
+\cf0 Aggiungo al repository i metodi personalizzati che non mi da Jpa e poi inizio a scrivere il service dove \'e8 contenut
+\f1 a
+\f0  la logica di business. \
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 Creo i metodi CRUD nel service e mi accerto che tutto sia comprensibile e logico.\
+\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\sl312\slmult1\pardirnatural\partightenfactor0
+\cf0 Aggiungo in StrutturaRepository un\'92altra firma di un metodo, chiamato existsByStruttura, che mi permette di verificare se una struttura possiede almeno un appartamento associato.\
+\
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+\cf0 Modificato il nome dell\'92attributo \'93fk_struttura\'94 (di riferimento al DB e collegata all\'92omonima tabella) in \'93struttura\'94 solamente in Java, posso distinguere i due campi per leggibilit\'e0. Avendo scritto il comando @JoinColumn fk_struttura, il db far\'e0 riferimento esclusivamente a quest\'92ultima, quindi anche se io cambio nome in Java al suo rispettivo attributo non avverranno modifiche al database. Fatta questa convenzione per un codice pi\'f9 pulito e leggibile, procedo ad implementare anche AppartamentoRepository in StrutturaService con la Dependancy Injection. \
+\
+A questo punto si pu\'f2 creare l\'92ultimo metodo del Service completandolo con deleteByNome. In questo metodo si dovr\'e0 fare un controllo anche mettendo in atto ci\'f2 che \'e8 stato appena fatto. \
+\
+Successivamente si passa al Controller, con i metodi e i rispettivi endpoint. Aggiungo le annotazione necessarie, tra cui @ResponseEntity fornita da SpringBoot e @Valid, per validare le validations associate agli attributi della Entit\'e0. Tramite ResponseEntity, ho gli statuscode e il body del json che viene trasformato in oggetto Java\
+\
+//DA CONTINUARE, }
